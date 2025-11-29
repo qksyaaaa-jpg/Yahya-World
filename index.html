@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yahya World</title>
+
+  <!-- Favicon (optional: replace with your own image link) -->
+  <link rel="icon" href="https://via.placeholder.com/32" />
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --card: #020617;
+      --border: #1f2937;
+      --radius-xl: 1.5rem;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 50%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      max-width: 1080px;
+      width: 100%;
+      padding: 24px 20px 40px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: conic-gradient(
+        from 190deg,
+        #38bdf8,
+        #22c55e,
+        #a855f7,
+        #f97316,
+        #38bdf8
+      );
+      padding: 2px;
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.45);
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .logo-text-main {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .logo-text-sub {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 14px;
+      font-size: 0.86rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    nav a.primary {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.12),
+        rgba(129, 140, 248, 0.12)
+      );
+      color: var(--accent);
+    }
+
+    nav a.primary:hover {
+      background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.22),
+        rgba(129, 140, 248, 0.22)
+      );
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        justify-content: flex-start;
+      }
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 26px;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top left, #1e293b 0, #020617 60%);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.26) 0, transparent 55%),
+        radial-gradient(circle at 100% 40%, rgba(129, 140, 248, 0.25) 0, transparent 55%);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3rem);
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+
+    .hero span.highlight {
+      background: linear-gradient(120deg, #38bdf8, #a855f7, #f97316);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 0.99rem;
+      color: var(--muted);
+      max-width: 34rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      border-color: rgba(56, 189, 248, 0.8);
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.52);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border-color: rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--muted);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    /* RIGHT COLUMN CARD */
+    .side-card {
+      border-radius: var(--radius-xl);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--border);
+      padding: 22px 20px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .side-heading {
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.15);
+      color: #bbf7d0;
+      border: 1px solid rgba(34, 197, 94, 0.5);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 10px;
+    }
+
+    .timeline-dot-wrap {
+      margin-top: 3px;
+    }
+
+    .timeline-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+    }
+
+    .timeline-content {
+      flex: 1;
+      border-left: 1px dashed rgba(75, 85, 99, 0.9);
+      padding-left: 10px;
+    }
+
+    .timeline-title {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .timeline-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.6);
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      border-top: 1px solid rgba(31, 41, 55, 0.8);
+      padding-top: 14px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.78rem;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">
+        <div class="logo-badge">
+          <div class="logo-inner">YW</div>
+        </div>
+        <div>
+          <div class="logo-text-main">Yahya World</div>
+          <div class="logo-text-sub">Stories • Law • Life</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Highlights</a>
+        <a href="#contact" class="primary">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO LEFT -->
+      <section class="hero">
+        <div class="hero-content">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            Welcome to Yahya World
+          </div>
+          <h1>
+            A little universe<br />
+            called <span class="highlight">Yahya World</span>.
+          </h1>
+          <p class="hero-sub" id="about">
+            This is my corner of the internet – a place to collect the things I’m
+            learning, building and enjoying. Law, life, travel, random thoughts –
+            it all lives here.
+          </p>
+
+          <div class="hero-tags">
+            <span class="tag">📚 Law & learning</span>
+            <span class="tag">🌍 Travel & experiences</span>
+            <span class="tag">💭 Reflections</span>
+            <span class="tag">⚙️ Projects</span>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="scrollToSection('projects')">
+              Explore highlights
+            </button>
+            <button class="btn btn-outline" onclick="scrollToSection('contact')">
+              Say hello
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT CARD -->
+      <aside class="side-card">
+        <div class="side-heading">
+          <span>Now playing in Yahya World</span>
+          <span class="status-pill">Live in beta</span>
+        </div>
+
+        <div class="timeline" id="projects">
+          <div class="timeline-item">
+            <div class="timeline-dot-wrap">
+              <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-title">Current focus</div>
+              <div class="timeline-meta">
+                Studying • Growing • Building the next chapter.
+              </div>
+              <div class="chips">
+                <span class="chip">Deep work</span>
+                <span class="chip">Long-term goals</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot-wrap">
+              <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-title">Projects & ideas</div>
+              <div class="timeline-meta">
+                A mix of law, writing and creative experiments.
+              </div>
+              <div class="chips">
+                <span class="chip">Notes hub</span>
+                <span class="chip">Blog soon™</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item" id="contact">
+            <div class="timeline-dot-wrap">
+              <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-title">Get in touch</div>
+              <div class="timeline-meta">
+                Want to collaborate, chat law, or just say hi?<br />
+                Drop a message:
+              </div>
+              <div class="chips">
+                <span class="chip">you@example.com</span>
+                <span class="chip">@your_handle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Yahya World. All rights reserved.</span>
+      <span>
+        Made with a keyboard, tea, and a bit of chaos.
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Smooth scroll helper
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  </script>
+</body>
+</html>
